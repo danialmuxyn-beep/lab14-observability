@@ -18,13 +18,13 @@ services:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./monitoring/rules.yml:/etc/prometheus/rules.yml:ro
       - prometheus-data:/prometheus
-    ports: ["0.0.0.0:9090:9090"]
+    ports: ["127.0.0.1:9090:9090"]
 
   alertmanager:
     image: prom/alertmanager:v0.35.0
     volumes:
       - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
-    ports: ["0.0.0.0:9093:9093"]
+    ports: ["127.0.0.1:9093:9093"]
 
   webhook:
     image: python:3.12-slim
@@ -55,7 +55,7 @@ services:
     volumes:
       - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./dashboards:/var/lib/grafana/dashboards:ro
-    ports: ["0.0.0.0:3000:3000"]
+    ports: ["127.0.0.1:3000:3000"]
 
 volumes:
   prometheus-data:
